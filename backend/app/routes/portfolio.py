@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from app.models.portfolio import Portfolio
 
 router = APIRouter(prefix="/portfolio", tags=["portfolio"])
 
@@ -57,6 +58,6 @@ PORTFOLIO = {
 }
 
 
-@router.get("")
+@router.get("", response_model=Portfolio)
 async def get_portfolio():
     return PORTFOLIO
